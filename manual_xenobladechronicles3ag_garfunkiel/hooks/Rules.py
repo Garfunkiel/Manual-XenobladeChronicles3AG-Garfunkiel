@@ -40,6 +40,16 @@ def getRequiredKeyCountForPro(multiworld: MultiWorld, player: int) -> int:
     else:
         return 1
 
+def getRequiredKeyCount(multiworld: MultiWorld, player: int, gauntlet: str) -> int:
+    if gauntlet == "P":
+        return getRequiredKeyCountForPro(multiworld, player)
+    elif gauntlet == "I":
+        return getRequiredKeyCountForIntermediate(multiworld, player)
+    elif gauntlet == "B":
+        return getRequiredKeyCountForBeginner(multiworld, player)
+    else:
+        raise Exception("Invalid gauntlet specified")
+
 def getMaxRequiredKeyCount(multiworld: MultiWorld, player: int) -> int:
     if isGauntletIncluded(multiworld, player, "pro"):
         return getRequiredKeyCountForPro(multiworld, player)
@@ -48,32 +58,47 @@ def getMaxRequiredKeyCount(multiworld: MultiWorld, player: int) -> int:
     else:
         return getRequiredKeyCountForBeginner(multiworld, player)
 
-def isRegionAccessible(multiworld: MultiWorld, player: int, stage: str, gauntlet: str) -> bool|str:
-    if gauntlet == "beginner":
-        keyrequirement = str(getRequiredKeyCountForBeginner(multiworld, player))
-    elif gauntlet == "intermediate":
-        keyrequirement = str(getRequiredKeyCountForIntermediate(multiworld, player))
-    elif gauntlet == "pro":
-        keyrequirement = str(getRequiredKeyCountForPro(multiworld, player))
-    else:
-        raise Exception("Invalid gauntlet specified")
+def playerHasKeys(multiworld: MultiWorld, player: int, stage: str, gauntlet: str) -> str:
+    stage_num = int(stage)
+    if stage_num < 11:
+        return ""
 
+    prev_stage_num = stage_num - 1
+    stage_threshold_num = ((stage_num - 1) // 10) * 10 + 1
+    keyrequirement = str(getRequiredKeyCount(multiworld, player, gauntlet))
+
+    if (stage_num == stage_threshold_num):
+        return f"|Stage {prev_stage_num:03d}-{gauntlet} Keys| AND |Stage {stage_threshold_num:03d} Unlock Key:{keyrequirement}|"
+
+    return f"|Stage {stage_threshold_num:03d}-{gauntlet} Keys| AND |Stage {stage_threshold_num:03d} Unlock Key:{keyrequirement}|"
+
+def playerHasKeysRule(player: int, stage: str, gauntlet: str, world: "ManualWorld") -> str:
+    value = playerHasKeys(world.multiworld, player, stage, gauntlet)
+    if (value == True):
+        return ""
+    if (value == False):
+        raise Exception("playerHasKeys returned False")
+    return value
+
+def isStageAccessible(multiworld: MultiWorld, player: int, stage: str, gauntlet: str) -> bool|str:
     highest_stage = int(get_option_value(multiworld, player, "highest_stage_required"))
     if int(stage) > highest_stage:
         return True
 
+    event_name = f"Stage {int(stage):03d}-{gauntlet} Keys"
+
     nopwatch_refill_stage = int(get_option_value(multiworld, player, "nopwatch_refill_stage"))
     if int(stage) >= nopwatch_refill_stage:
-        return f"|Stage {int(stage):03d} Unlock Key:{keyrequirement}| AND |Nopwatch Refill License|"
+        return f"|{event_name}| AND |Nopwatch Refill License|"
 
-    return f"|Stage {int(stage):03d} Unlock Key:{keyrequirement}|"
+    return f"|{event_name}|"
 
-def isRegionAccessibleRule(player: int, stage: str, gauntlet: str, world: "ManualWorld") -> str:
-    value = isRegionAccessible(world.multiworld, player, stage, gauntlet)
+def isStageAccessibleRule(player: int, stage: str, gauntlet: str, world: "ManualWorld") -> str:
+    value = isStageAccessible(world.multiworld, player, stage, gauntlet)
     if (value == True):
         return ""
     if (value == False):
-        raise Exception("isRegionAccessible returned False")
+        raise Exception("isStageAccessible returned False")
     return value
 
 def isGauntletIncluded(multiworld: MultiWorld, player: int, difficulty: str) -> bool:

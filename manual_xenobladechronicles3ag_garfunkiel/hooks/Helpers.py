@@ -52,4 +52,15 @@ def before_is_location_enabled(multiworld: MultiWorld, player: int, location:  d
 # Use this if you want to override the default behavior of is_option_enabled
 # Return True to enable the event, False to disable it, or None to use the default behavior
 def before_is_event_enabled(multiworld: MultiWorld, player: int, event:  dict[str, Any]) -> Optional[bool]:
+    from ..Helpers import get_option_value
+
+    # Any event in the format "Stage ###-[BIP] Keys" should be disabled if the number is greater than the highest stage required
+    stage_regex_match = re.fullmatch(r"Stage (\d{3})-[BIP] Keys", event["name"])
+
+    if stage_regex_match:
+        stage_num = int(stage_regex_match.group(1))
+        highest_stage = int(get_option_value(multiworld, player, "highest_stage_required"))
+        if stage_num > highest_stage:
+            return False
+
     return None

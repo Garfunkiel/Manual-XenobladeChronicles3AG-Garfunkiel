@@ -2,83 +2,9 @@
     "$schema": "https://github.com/ManualForArchipelago/Manual/raw/main/schemas/Manual.regions.schema.json",
     "ChallengeStart": {
         "starting": true,
-        "connects_to": ["BeginnerStages011+", "IntermediateStages011+", "ProStages011+"]
+        "connects_to": ["BeginnerStages", "IntermediateStages", "ProStages"]
     },
-    "BeginnerStages011+": {
-        "requires": "{isRegionAccessible(11,beginner)}",
-        "connects_to": ["BeginnerStages021+"]
-    },
-    "BeginnerStages021+": {
-        "requires": "{isRegionAccessible(21,beginner)}",
-        "connects_to": ["BeginnerStages031+"]
-    },
-    "BeginnerStages031+": {
-        "requires": "{isRegionAccessible(31,beginner)}"
-    },
-    "IntermediateStages011+": {
-        "requires": "{isRegionAccessible(11,intermediate)}",
-        "connects_to": ["IntermediateStages021+"]
-    },
-    "IntermediateStages021+": {
-        "requires": "{isRegionAccessible(21,intermediate)}",
-        "connects_to": ["IntermediateStages031+"]
-    },
-    "IntermediateStages031+": {
-        "requires": "{isRegionAccessible(31,intermediate)}",
-        "connects_to": ["IntermediateStages041+"]
-    },
-    "IntermediateStages041+": {
-        "requires": "{isRegionAccessible(41,intermediate)}"
-    },
-    "ProStages011+": {
-        "requires": "{isRegionAccessible(11,pro)}",
-        "connects_to": ["ProStages021+"]
-    },
-    "ProStages021+": {
-        "requires": "{isRegionAccessible(21,pro)}",
-        "connects_to": ["ProStages031+"]
-    },
-    "ProStages031+": {
-        "requires": "{isRegionAccessible(31,pro)}",
-        "connects_to": ["ProStages041+"]
-    },
-    "ProStages041+": {
-        "requires": "{isRegionAccessible(41,pro)}",
-        "connects_to": ["ProStages051+"]
-    },
-    "ProStages051+": {
-        "requires": "{isRegionAccessible(51,pro)}",
-        "connects_to": ["ProStages061+"]
-    },
-    "ProStages061+": {
-        "requires": "{isRegionAccessible(61,pro)}",
-        "connects_to": ["ProStages071+"]
-    },
-    "ProStages071+": {
-        "requires": "{isRegionAccessible(71,pro)}",
-        "connects_to": ["ProStages081+"]
-    },
-    "ProStages081+": {
-        "requires": "{isRegionAccessible(81,pro)}",
-        "connects_to": ["ProStages091+"]
-    },
-    "ProStages091+": {
-        "requires": "{isRegionAccessible(91,pro)}",
-        "connects_to": ["ProStages101+"]
-    },
-    "ProStages101+": {
-        "requires": "{isRegionAccessible(101,pro)}",
-        "connects_to": ["ProStages111+"]
-    },
-    "ProStages111+": {
-        "requires": "{isRegionAccessible(111,pro)}",
-        "connects_to": ["ProStages121+"]
-    },
-    "ProStages121+": {
-        "requires": "{isRegionAccessible(121,pro)}",
-        "connects_to": ["ProStages131+"]
-    },
-    "ProStages131+": {
-        "requires": "{isRegionAccessible(131,pro)}"
-    }
+    "BeginnerStages": {},
+    "IntermediateStages": {},
+    "ProStages": {}
 }
