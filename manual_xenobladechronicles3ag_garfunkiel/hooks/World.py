@@ -31,7 +31,14 @@ import logging
 ## The fill_slot_data method will be used to send data to the Manual client for later use, like deathlink.
 ########################################################################################
 
-
+def isGauntletIncluded(multiworld: MultiWorld, player: int, difficulty: str):
+    gauntlets_included = int(get_option_value(multiworld, player, "gauntlets_included"))
+    difficulty_map = {
+        "beginner": 1,
+        "intermediate": 2,
+        "pro": 4
+    }
+    return (gauntlets_included & difficulty_map.get(difficulty, 0)) != 0
 
 # Use this function to change the valid filler items to be created to replace item links or starting items.
 # Default value is the `filler_item_name` from game.json
@@ -98,21 +105,15 @@ def before_create_items_filler(item_pool: list, world: World, multiworld: MultiW
     # Because multiple copies of an item can exist, you need to add an item name
     # to the list multiple times if you want to remove multiple copies of it.
 
-    def isGauntletIncluded(multiworld: MultiWorld, player: int, difficulty: str):
-        gauntlets_included = int(get_option_value(multiworld, player, "gauntlets_included"))
-        difficulty_map = {
-            "beginner": 1,
-            "intermediate": 2,
-            "pro": 4
-        }
-        return (gauntlets_included & difficulty_map.get(difficulty, 0)) != 0
-
     highest_stage = int(get_option_value(multiworld, player, "highest_stage_required"))
+    is_beginner_included = isGauntletIncluded(multiworld, player, "beginner")
+    is_intermediate_included = isGauntletIncluded(multiworld, player, "intermediate")
+    is_pro_included = isGauntletIncluded(multiworld, player, "pro")
 
-    if not isGauntletIncluded(multiworld, player, "pro"):
+    if not is_pro_included:
         highest_stage = min(highest_stage, 50)
 
-    if (not isGauntletIncluded(multiworld, player, "pro")) and (not isGauntletIncluded(multiworld, player, "intermediate")):
+    if (not is_pro_included) and (not is_intermediate_included):
         highest_stage = min(highest_stage, 30)
 
     for stage in range(11, 132, 10):
