@@ -187,9 +187,34 @@
                 "SkipNextShop",
                 "ItsMwambinTime",
                 "Mwamba",
-                "Sharpshooter",
+                "Sharpshooter"
+              ]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "settings_grid": {
+    "type": "array",
+    "orientation": "vertical",
+    "margin": "0,0",
+    "content": [
+      {
+        "type": "array",
+        "orientation": "horizontal",
+        "margin": "0,0",
+        "content": [
+          {
+            "type": "itemgrid",
+            "item_margin": "10, 10",
+            "h_alignment": "left",
+            "rows": [
+              [
+                "gauntlets_included",
                 "highest_stage_required",
-                "all_heroes_required_on"
+                "all_heroes_required_on",
+                "nopwatch_refill_stage"
               ]
             ]
           }

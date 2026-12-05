@@ -48,6 +48,15 @@
                 "type": "layout",
                 "key": "trap_grid"
               }
+            },
+            {
+              "type": "group",
+              "header": "Settings",
+              "dock": "top",
+              "content": {
+                "type": "layout",
+                "key": "settings_grid"
+              }
             }
           ]
         },
@@ -143,6 +152,18 @@
                 "h_alignment": "center",
                 "v_alignment": "center",
                 "key": "trap_grid"
+              }
+            },
+            {
+              "type": "group",
+              "header": "Settings",
+              "dock": "left",
+              "margin": "0,0,3,0",
+              "content": {
+                "type": "layout",
+                "h_alignment": "center",
+                "v_alignment": "center",
+                "key": "settings_grid"
               }
             }
           ]

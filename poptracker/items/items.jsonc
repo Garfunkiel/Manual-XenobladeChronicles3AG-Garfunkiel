@@ -47,7 +47,7 @@
   { "name": "Masha, Jewelwright",           "type": "toggle",     "img": "images/items/characters/masha.png",               "codes": "Heroes,Masha" },
   { "name": "Shulk, Godcleaver",            "type": "toggle",     "img": "images/items/characters/shulk.png",               "codes": "Heroes,Shulk" },
   { "name": "Rex, Stoutheart",              "type": "toggle",     "img": "images/items/characters/rex.png",                 "codes": "Heroes,Rex" },
-  { "name": "Shimmer, Lumen Knight",        "type": "toggle",     "img": "images/items/characters/shimmer.png",             "codes": "Heroes,Shimmer" },
+  { "name": "Shimmer, Farsight",            "type": "toggle",     "img": "images/items/characters/shimmer.png",             "codes": "Heroes,Shimmer" },
   { "name": "Mwamba (Filler)",              "type": "toggle",     "img": "images/items/characters/mwamba.png",              "codes": "FallenHero,Mwamba" },
   { "name": "Swordfighter",                 "type": "toggle",     "img": "images/items/classes/swordfighter.png",           "codes": "Classes,Swordfighter" },
   { "name": "Zephyr",                       "type": "toggle",     "img": "images/items/classes/zephyr.png",                 "codes": "Classes,Zephyr" },
@@ -80,8 +80,24 @@
   { "name": "Master Driver (Filler)",       "type": "toggle",     "img": "images/items/classes/master_driver.png",          "codes": "Classes,MasterDriver" },
   { "name": "Lumen Knight",                 "type": "toggle",     "img": "images/items/classes/lumen_knight.png",           "codes": "Classes,LumenKnight" },
   { "name": "Sharpshooter (Filler)",        "type": "toggle",     "img": "images/items/classes/sharpshooter.png",           "codes": "Classes,Sharpshooter" },
-  { "name": "Skip Next Shop (Trap)",        "type": "consumable", "img": "images/items/skip_next_shop.png",      "max_quantity": 1000,    "codes": "Traps,SkipNextShop"   },
-  { "name": "It's Mwambin' Time (Filler)",  "type": "consumable", "img": "images/items/its_mwambin_time.png",    "max_quantity": 1000,    "codes": "Filler,ItsMwambinTime" },
-  { "name": "Highest Stage Required",       "type": "consumable", "img": "images/items/its_mwambin_time.png",    "max_quantity": 140,     "codes": "Settings,highest_stage_required" },
-  { "name": "All Heroes Required",          "type": "toggle",     "img": "images/items/its_mwambin_time.png",                             "codes": "Settings,all_heroes_required_on" }
+  { "name": "Skip Next Shop (Trap)",        "type": "consumable", "img": "images/items/skip_next_shop.png",                 "codes": "Traps,SkipNextShop",              "max_quantity": 1000  },
+  { "name": "It's Mwambin' Time (Filler)",  "type": "consumable", "img": "images/items/its_mwambin_time.png",               "codes": "Filler,ItsMwambinTime",           "max_quantity": 1000  },
+  { "name": "Highest Stage Required",       "type": "consumable", "img": "images/items/settings/highest_stage_required.png","codes": "Settings,highest_stage_required", "max_quantity": 140   },
+  { "name": "Nopwatch Refill Stage",        "type": "consumable", "img": "images/items/unlocks/nopwatch_refills.png",       "codes": "Settings,nopwatch_refill_stage",  "max_quantity": 140   },
+  { "name": "All Heroes Required",          "type": "toggle",     "img": "images/items/settings/all_heroes_required.png",   "codes": "Settings,all_heroes_required_on"                        },
+  { "name": "Gauntlets Included",
+      "type": "progressive",
+      "allow_disabled": false,
+      "initial_stage_idx": 0,
+      "stages": [
+        { "img": "images/items/settings/gauntlets_included.png",     "inherit_codes": false, "codes": "Settings,gauntlets_included", "img_mods": "@disabled" },
+        { "img": "images/items/settings/gauntlets_included_b.png",   "inherit_codes": false, "codes": "Settings,gauntlets_included,gauntlets_included_beginner" },
+        { "img": "images/items/settings/gauntlets_included_i.png",   "inherit_codes": false, "codes": "Settings,gauntlets_included,gauntlets_included_intermediate" },
+        { "img": "images/items/settings/gauntlets_included_bi.png",  "inherit_codes": false, "codes": "Settings,gauntlets_included,gauntlets_included_beginner,gauntlets_included_intermediate" },
+        { "img": "images/items/settings/gauntlets_included_p.png",   "inherit_codes": false, "codes": "Settings,gauntlets_included,gauntlets_included_pro" },
+        { "img": "images/items/settings/gauntlets_included_bp.png",  "inherit_codes": false, "codes": "Settings,gauntlets_included,gauntlets_included_beginner,gauntlets_included_pro" },
+        { "img": "images/items/settings/gauntlets_included_ip.png",  "inherit_codes": false, "codes": "Settings,gauntlets_included,gauntlets_included_intermediate,gauntlets_included_pro" },
+        { "img": "images/items/settings/gauntlets_included_bip.png", "inherit_codes": false, "codes": "Settings,gauntlets_included,gauntlets_included_beginner,gauntlets_included_intermediate,gauntlets_included_pro" }
+      ]
+  }
 ]

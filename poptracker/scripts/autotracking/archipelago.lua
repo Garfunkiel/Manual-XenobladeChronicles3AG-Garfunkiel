@@ -144,6 +144,7 @@ function apply_slot_data(slot_data)
     setFromSlotData('highest_stage_required', 'highest_stage_required')
     setFromSlotData('all_heroes_required', 'all_heroes_required')
 	setFromSlotData('nopwatch_refill_stage', 'nopwatch_refill_stage')
+	setFromSlotData('gauntlets_included', 'gauntlets_included')
 
 	-- put any code here that slot_data should affect (toggling setting items for example)
 end

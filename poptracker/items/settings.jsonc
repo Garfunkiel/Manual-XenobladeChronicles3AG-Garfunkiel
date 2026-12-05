@@ -36,9 +36,27 @@
     "initial_active_state": true
   },
   {
+    "name": "ArchsagesWhimsy",
+    "type": "toggle",
+    "codes": "ArchsagesWhimsy,ArchsagesWhimsy_on",
+    "initial_active_state": true
+  },
+  {
+    "name": "gauntlets_included",
+    "type": "progressive",
+    "codes": "gauntlets_included",
+    "initial_active_state": 0
+  },
+  {
     "name": "highest_stage_required",
     "type": "consumable",
     "codes": "highest_stage_required",
+    "initial_active_state": 0
+  },
+  {
+    "name": "nopwatch_refill_stage",
+    "type": "consumable",
+    "codes": "nopwatch_refill_stage",
     "initial_active_state": 0
   },
   {
